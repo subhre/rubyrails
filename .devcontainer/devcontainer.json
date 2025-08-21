@@ -1,0 +1,20 @@
+{
+    "name": "Ruby Learning Dev Container",
+    "build": {
+      "dockerfile": "Dockerfile"
+    },
+    "workspaceFolder": "/workspace",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "shopify.ruby-lsp",  // For IntelliSense, autocompletion, and go-to-definition in Ruby
+          "castwide.solargraph",  // Ruby language server (enhances code navigation)
+          "kaiwood.endwise",  // Auto-closes Ruby blocks (e.g., do/end)
+          "misogi.ruby-rubocop"  // Linter/formatter for clean code
+        ]
+      }
+    },
+    "remoteUser": "root",  // Run as root for simplicity; change to a non-root user if needed later
+    "postCreateCommand": "gem install bundler debug"  // Install Bundler for future gem management ( harmless for now), and debug for debugging
+  }

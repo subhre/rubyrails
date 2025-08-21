@@ -1,0 +1,7 @@
+# .gitignore
+*.rbc
+*.gem
+/.bundle
+/vendor/bundle
+*.log
+tmp/
