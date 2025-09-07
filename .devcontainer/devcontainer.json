@@ -1,20 +1,24 @@
 {
-    "name": "Ruby Learning Dev Container",
-    "build": {
-      "dockerfile": "Dockerfile"
-    },
-    "workspaceFolder": "/workspace",
-    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
-    "customizations": {
-      "vscode": {
-        "extensions": [
-          "shopify.ruby-lsp",  // For IntelliSense, autocompletion, and go-to-definition in Ruby
-          "castwide.solargraph",  // Ruby language server (enhances code navigation)
-          "kaiwood.endwise",  // Auto-closes Ruby blocks (e.g., do/end)
-          "misogi.ruby-rubocop"  // Linter/formatter for clean code
-        ]
-      }
-    },
-    "remoteUser": "root",  // Run as root for simplicity; change to a non-root user if needed later
-    "postCreateCommand": "gem install bundler debug"  // Install Bundler for future gem management ( harmless for now), and debug for debugging
-  }
+  "name": "Ruby and Rails Learning Dev Container",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "shopify.ruby-lsp",  // Ruby language server for IntelliSense
+        "castwide.solargraph",  // Enhanced Ruby code navigation
+        "kaiwood.endwise",  // Auto-closes Ruby blocks
+        "misogi.ruby-rubocop",  // Linter/formatter
+        "rebornix.Ruby",  // Additional Ruby support
+        "soutaro.rbs-syntax"  // Optional: Type checking for Ruby (if you want .NET-like safety)
+      ]
+    }
+  },
+  "forwardPorts": [3000],  // Auto-forward Rails server port
+  "remoteUser": "root",
+  "postCreateCommand": "gem install bundler && bundle install"  // Ensure Bundler and gems are ready
+}
